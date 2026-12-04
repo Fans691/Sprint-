@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eef4f7">
+    <title>Fiche patient n°3</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, sans-serif;
+            color: #203047;
+            background: #eef4f7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 16px;
+            display: grid;
+            place-items: center;
+        }
+
+        main {
+            width: min(100%, 760px);
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e1e9ee;
+            border-radius: 20px;
+            box-shadow: 0 16px 48px rgba(32, 48, 71, 0.1);
+        }
+
+        header {
+            padding: 32px;
+            color: #fff;
+            background: #176b70;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: #c5e7e5;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 5vw, 2.3rem);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 32px;
+            align-items: center;
+            padding: 32px;
+        }
+
+        h2 {
+            margin: 0 0 20px;
+            font-size: 1.15rem;
+        }
+
+        dl {
+            margin: 0;
+        }
+
+        .detail {
+            padding: 14px 0;
+            border-bottom: 1px solid #e8eef1;
+        }
+
+        dt {
+            margin-bottom: 5px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .qr-card {
+            padding: 20px;
+            text-align: center;
+            background: #f5f9fa;
+            border: 1px solid #e1e9ee;
+            border-radius: 16px;
+        }
+
+        #qrcode {
+            min-height: 200px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            padding: 8px;
+            background: #fff;
+            border-radius: 10px;
+        }
+
+        #qrcode img,
+        #qrcode canvas {
+            display: block;
+            max-width: 100%;
+        }
+
+        .qr-caption {
+            margin: 0;
+            color: #526174;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .qr-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #176b70;
+            font-size: 0.85rem;
+            overflow-wrap: anywhere;
+        }
+
+        .notice {
+            margin: 0;
+            padding: 14px 32px;
+            color: #526174;
+            background: #f8fafb;
+            border-top: 1px solid #e8eef1;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 620px) {
+            body {
+                padding: 16px 12px;
+            }
+
+            header,
+            .content {
+                padding: 24px;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <p class="eyebrow">Dossier médical</p>
+            <h1>Fiche patient n°3</h1>
+        </header>
+
+        <section class="content" aria-label="Informations et accès au dossier">
+            <div>
+                <h2>Informations du patient</h2>
+                <dl>
+                    <div class="detail">
+                        <dt>Identifiant patient</dt>
+                        <dd>3</dd>
+                        <dt>Nom</dt>
+                        <dd>Randria</dd>
+                        <dt>Prenom</dt>
+                        <dd>Rasoa</dd>
+                    </div>
+                    <div class="detail">
+                        <dt>Dossier</dt>
+                        <dd>Consulter les informations du patient</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <aside class="qr-card" aria-label="QR code d’accès au dossier patient">
+                <div id="qrcode" role="img" aria-label="QR code vers le dossier du patient 3"></div>
+                <a class="qr-link" href="http://localhost:7777/patient/3"></a>
+            </aside>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const patientUrl = "http://localhost:7777/patient/3";
+        const qrContainer = document.getElementById("qrcode");
+
+        if (window.QRCode) {
+            new QRCode(qrContainer, {
+                text: patientUrl,
+                width: 184,
+                height: 184,
+                colorDark: "#203047",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        } else {
+            qrContainer.textContent = "QR code indisponible : vérifiez votre connexion Internet.";
+            qrContainer.setAttribute("role", "status");
+        }
+    </script>
+</body>
+
+</html>
