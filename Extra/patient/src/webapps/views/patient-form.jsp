@@ -26,18 +26,18 @@
             </a>
             <nav class="main-nav" aria-label="Navigation principale">
                 <a href="<%= request.getContextPath() %>/patients">Patients</a>
-                <a class="active" href="<%= request.getContextPath() %>/form">Nouveau dossier</a>
+                <a class="active" href="<%= request.getContextPath() %>/patient-form">Nouveau dossier</a>
             </nav>
         </div>
     </header>
 
     <main class="page">
-        <p class="eyebrow"><a class="action-link" href="<%= request.getContextPath() %>/patients">← Retour à la liste</a></p>
+        <p class="eyebrow"><a class="action-link" href="<%= request.getContextPath() %>/patients">&larr; Retour à la liste</a></p>
         <div class="page-heading">
             <div>
                 <p class="eyebrow">Dossier patient</p>
                 <h1><%= editing ? "Modifier les informations" : "Ajouter un patient" %></h1>
-                <p class="page-intro">Les champs marqués d’un astérisque sont obligatoires.</p>
+                <p class="page-intro">Les champs marqués d'un astérisque sont obligatoires.</p>
             </div>
         </div>
 
@@ -45,7 +45,7 @@
             <% if (error != null) { %>
                 <p class="error-message" role="alert"><%= HtmlUtil.escape(error.toString()) %></p>
             <% } %>
-            <form action="<%= request.getContextPath() %>/save" method="post">
+            <form action="<%= request.getContextPath() %>/patient-save" method="post">
                 <input type="hidden" name="patient.id" value="<%= patient.getId() %>">
                 <div class="form-grid">
                     <div class="field">
@@ -61,18 +61,22 @@
                         <input id="dateNaissance" name="patient.dateNaissance" type="date" max="<%= java.time.LocalDate.now() %>" value="<%= HtmlUtil.escape(patient.getDateNaissance()) %>" required>
                     </div>
                     <div class="field">
-                        <label for="genre">Genre *</label>
-                        <select id="genre" name="patient.genre" required>
+                        <label for="sexe">Sexe *</label>
+                        <select id="sexe" name="patient.sexe" required>
                             <option value="">Sélectionner</option>
-                            <option value="F" <%= "F".equals(patient.getGenre()) ? "selected" : "" %>>Femme</option>
-                            <option value="M" <%= "M".equals(patient.getGenre()) ? "selected" : "" %>>Homme</option>
+                            <option value="F" <%= "F".equals(patient.getSexe()) ? "selected" : "" %>>Féminin</option>
+                            <option value="M" <%= "M".equals(patient.getSexe()) ? "selected" : "" %>>Masculin</option>
                         </select>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="patient.email" type="email" maxlength="255" autocomplete="email" value="<%= HtmlUtil.escape(patient.getEmail()) %>" placeholder="Ex. patient@email.mg">
                     </div>
                     <div class="field">
                         <label for="telephone">Téléphone</label>
                         <input id="telephone" name="patient.telephone" type="tel" maxlength="30" autocomplete="tel" value="<%= HtmlUtil.escape(patient.getTelephone()) %>" placeholder="Ex. 034 00 000 00">
                     </div>
-                    <div class="field">
+                    <div class="field field-full">
                         <label for="adresse">Adresse / ville</label>
                         <input id="adresse" name="patient.adresse" type="text" maxlength="255" autocomplete="street-address" value="<%= HtmlUtil.escape(patient.getAdresse()) %>" placeholder="Ex. Antananarivo">
                     </div>
